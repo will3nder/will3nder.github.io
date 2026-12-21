@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by William Ender — DAP, CU Rover, FPGA coursework, and software.">
+    <title>Projects — William Ender</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="main">
+
+    <div id="header">
+        <h1>Projects</h1>
+    </div>
+
+    <table id="menu">
+        <tr>
+            <td><a href="../">Home</a></td>
+            <td id="active"><a href="./" aria-current="page">Projects</a></td>
+            <td><a href="../resume/">Resume</a></td>
+            <td><a href="../contact/">Contact</a></td>
+            <td><a href="../personal/">Personal</a></td>
+        </tr>
+    </table>
+
+    <div class="content">
+
+        <article class="project">
+            <h2>DAP — Modular Portable Music Player</h2>
+            <p class="meta">PCB Design, Firmware, OS, and software · In development · With Alex Dickhans (hardware)</p>
+            <p>
+                An open, modular, portable, and repairable hi-fi music player. It is organized as three
+                boards around a Radxa CM3 (Rockchip RK3566): Main (compute, power, display), Audio,
+                and Input. The hardware schematics and architecture were led by Alex Dickhans, and the two
+                of us split the process of PCB design and bring-up.
+            </p>
+            <p>
+                Status: in development. Power systems are functional, and the CM3 boots a test image from it's
+                development board.
+            </p>
+            <p>What I have done:</p>
+            <ul>
+                <li>Built an embedded Linux system for the CM3 with Buildroot 2025.02 and a BR2_EXTERNAL tree, using BusyBox init.</li>
+                <li>Built the SDK, rootfs, U-Boot / TF-A boot chain, and an SD-card image.</li>
+                <li>Brought up the CM3 on the Radxa I/O board over a serial console and the network.</li>
+                <li>Implemented a playback path of FFmpeg into ALSA, plus Bluetooth with BlueZ.</li>
+                <li>Planned the UI around a click wheel, in a Rockbox / iPod-theme style.</li>
+                <li>Reviewed schematics in KiCad, and co-authored and presented the preliminary design review.</li>
+            </ul>
+            <!--
+              Main (SoC carrier) board layout — DO NOT PUBLISH until William confirms ownership.
+              Teammate sources disagree on how much of the placement and routing is his.
+              If confirmed, these bullets may be used (from PCB Coach; do not inflate):
+              - Laid out a 4-layer, 82 × 94 mm KiCad SoC carrier for the Radxa CM3, with three 100-pin 0.4 mm Hirose DF40 board-to-board connectors.
+              - Routed 100 Ω MIPI DSI differential pairs, a 90 Ω USB 2.0 pair, SDIO, and I2S, including skew tuning, current-rated widths, decoupling, and ground stitching.
+              - Designed the power path: 1S Li-ion charging and fuel gauging, pack protection, 5 V boost, analog and quiet rails, and 3.3 V / 3.0 V LDOs, plus a MIPI connector and backlight driver.
+              - Cleared ERC/DRC (0 unconnected nets, 0 schematic-board mismatches, 0 silkscreen issues), chose a JLCPCB 4-layer stackup after checking high-speed nets with a 2D field solver, and prepared Gerbers, drill, BOM, and pick-and-place for stencil-and-reflow assembly.
+            -->
+            <p class="tech">Tech: Buildroot, device trees, U-Boot, TF-A, FFmpeg, ALSA, BlueZ, KiCad, LaTeX · Compute: Radxa CM3 / RK3566</p>
+
+            <p class="projectlinks">
+                <a href="https://github.com/alexdickhans/dap">github.com/alexdickhans/dap</a> 
+                <a href="https://github.com/will3nder/dap-firmware">github.com/will3nder/dap-firmware</a>
+                <a href="https://github.com/will3nder/dap-os">github.com/will3nder/dap-os</a>
+                <a href="https://github.com/will3nder/dap-software">github.com/will3nder/dap-software</a>
+            </p>
+        </article>
+
+        <article class="project">
+            <h2>CU Rover — University Rover Challenge</h2>
+            <p class="meta">Electrical Hardware Lead · August 2025 – Present · University of Colorado Boulder</p>
+            <p>
+                Competitive Mars-rover project for the University Rover Challenge. I lead electrical
+                hardware, directly manage a team of five, and oversee work across the electrical
+                division. I am also a developer and aid in the leadership of the software subteam.The division has six subteams: science, drive, and arm under one vice
+                president; electrical hardware, software, and communications under the other, with
+                the president above both.
+            </p>
+            <ul>
+                <li>Design and oversee custom circuit systems for scientific analysis payloads on the rover.</li>
+                <li>Produce and maintain technical documentation and an internal knowledge base, including functional block diagrams and schematics for troubleshooting and diagnostics.</li>
+                <li>Implement long-range wireless networking with LoRa and 2.4 GHz links for video relay, autonomous navigation, and user control.</li>
+                <li>Write and maintain drive-subsystem and command-and-control software in C++ on Linux with ROS&nbsp;2.</li>
+                <li>Troubleshoot integration issues across electrical, software, and mechanical systems and coordinate work under competition deadlines.</li>
+            </ul>
+            <p class="tech">Tech: C++, Linux, ROS 2, LoRa, 2.4 GHz RF, KiCad, circuit design, PCB review, schematics, functional block diagrams, BOMs</p>
+        </article>
+
+        <article class="project">
+            <h2>FPGA Coursework — Memory Block and ALU (ECEN 2350)</h2>
+            <p class="meta">Digital Logic · Fall 2026 · University of Colorado Boulder</p>
+            <p>
+                In ECEN 2350 I designed and simulated a board-level calculator in SystemVerilog,
+                including a memory block and ALU, with testbenches and .xdc pin constraints. The
+                design targets a Spartan-7 50 Boolean Board and is built and loaded with Vivado
+                and openFPGALoader.
+            </p>
+            <p class="tech">Tech: SystemVerilog, Vivado, openFPGALoader, .xdc constraints, testbenches, Spartan-7 FPGA</p>
+        </article>
+
+        <article class="project">
+            <h2>polyhedra — 3D / 4D Wireframe Projection</h2>
+            <p class="meta">Personal project · <a href="https://github.com/will3nder/polyhedra">github.com/will3nder/polyhedra</a> · <a href="https://will3nder.github.io/polyhedra">Demo</a></p>
+            <p>
+                A C program that projects 3- and 4-dimensional wireframe objects onto a 2D screen.
+                Shapes load from files; 4D objects use a separate rotation path. A web build is
+                hosted with the project. The ASCII tesseract on the homepage is the same idea.
+            </p>
+            <p class="tech">Tech: C, CMake, OpenGL, GLFW, GLAD</p>
+        </article>
+
+        <!--
+          Future project entry:
+          <article class="project">
+              <h2>Project title</h2>
+              <p class="meta">Role · Dates · optional link</p>
+              <p>Short description. No invented metrics.</p>
+              <ul>
+                  <li>Work done.</li>
+              </ul>
+              <p class="tech">Tech: …</p>
+          </article>
+        -->
+
+    </div>
+
+    <div class="footer">
+        <p>William Ender</p>
+        <p>
+            <a href="https://github.com/will3nder">GitHub</a> ·
+            <a href="https://www.linkedin.com/in/will3nder/">LinkedIn</a> ·
+            <a href="../contact/">Contact</a>
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
